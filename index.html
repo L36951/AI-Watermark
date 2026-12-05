@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Gemini Watermark</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234285F4'/%3E%3Cstop offset='55' stop-color='%239B72CB'/%3E%3Cstop offset='100' stop-color='%23D96570'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 10C35 26 38 29 54 32C38 35 35 38 32 54C29 38 26 35 10 32C26 29 29 26 32 10Z' fill='white'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main id="dropZone" class="app">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <input id="fileInput" type="file" accept="image/*" hidden />
+
+      <!-- Full-bleed Canvas Viewport -->
+      <section class="viewport" aria-label="圖片預覽">
+        <!-- Simplified Large Dashed Upload Frame -->
+        <label id="emptyState" for="fileInput" class="upload-frame">
+          <span id="uploadFrameIcon" class="upload-frame-icon"></span>
+          <span class="upload-frame-label">上載相片</span>
+          <span id="sparkleCornerSlot" class="upload-frame-sparkle" aria-hidden="true"></span>
+        </label>
+
+        <!-- Loaded Photo Canvas -->
+        <canvas id="previewCanvas" class="photo-canvas" title="長按圖片查看原圖" hidden></canvas>
+        <div id="compareBadge" class="compare-badge" hidden>原圖</div>
+      </section>
+
+      <!-- Floating Frosted Pill Bottom Bar -->
+      <div class="pill-dock-wrap">
+        <nav class="pill-bar" aria-label="主要操作">
+          <label for="fileInput" class="pill-btn pill-btn-ghost">
+            <span id="uploadIconSlot" class="svg-inline"></span>
+            <span id="uploadLabel">上載相片</span>
+          </label>
+
+          <button type="button" id="downloadBtn" class="pill-btn pill-btn-primary" disabled>
+            <span id="downloadIconSlot" class="svg-inline"></span>
+            <span>儲存</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Fullscreen Drag Overlay -->
+      <div id="dropOverlay" class="drop-overlay" hidden>
+        <span id="dropIconSlot" class="drop-icon"></span>
+        <span>放手載入圖片</span>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
