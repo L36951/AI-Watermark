@@ -1,0 +1,393 @@
+:root {
+  --bg-light: #f6f7fb;
+  --bg-dark: #090a0f;
+  --text-light: #0f172a;
+  --text-dark: #f8fafc;
+  --muted-light: #64748b;
+  --muted-dark: #94a3b8;
+
+  --pill-bg-light: rgba(255, 255, 255, 0.82);
+  --pill-bg-dark: rgba(24, 27, 38, 0.8);
+  --pill-border-light: rgba(15, 23, 42, 0.09);
+  --pill-border-dark: rgba(255, 255, 255, 0.12);
+  --pill-hover-light: rgba(15, 23, 42, 0.06);
+  --pill-hover-dark: rgba(255, 255, 255, 0.09);
+  --pill-shadow-light: 0 12px 36px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --pill-shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+
+  --primary-bg-light: #0f172a;
+  --primary-bg-dark: #f8fafc;
+  --primary-fg-light: #ffffff;
+  --primary-fg-dark: #090a0f;
+
+  --emblem-bg-light: rgba(255, 255, 255, 0.78);
+  --emblem-bg-dark: rgba(255, 255, 255, 0.05);
+  --aura-1-light: rgba(66, 133, 244, 0.14);
+  --aura-2-light: rgba(155, 114, 203, 0.14);
+  --aura-3-light: rgba(217, 101, 112, 0.1);
+  --aura-1-dark: rgba(66, 133, 244, 0.2);
+  --aura-2-dark: rgba(155, 114, 203, 0.18);
+  --aura-3-dark: rgba(217, 101, 112, 0.12);
+
+  /* Fallbacks for browsers without light-dark() */
+  --bg: var(--bg-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --pill-bg: var(--pill-bg-light);
+  --pill-border: var(--pill-border-light);
+  --pill-hover: var(--pill-hover-light);
+  --pill-shadow: var(--pill-shadow-light);
+  --primary-bg: var(--primary-bg-light);
+  --primary-fg: var(--primary-fg-light);
+  --emblem-bg: var(--emblem-bg-light);
+  --aura-1: var(--aura-1-light);
+  --aura-2: var(--aura-2-light);
+  --aura-3: var(--aura-3-light);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --pill-bg: var(--pill-bg-dark);
+    --pill-border: var(--pill-border-dark);
+    --pill-hover: var(--pill-hover-dark);
+    --pill-shadow: var(--pill-shadow-dark);
+    --primary-bg: var(--primary-bg-dark);
+    --primary-fg: var(--primary-fg-dark);
+    --emblem-bg: var(--emblem-bg-dark);
+    --aura-1: var(--aura-1-dark);
+    --aura-2: var(--aura-2-dark);
+    --aura-3: var(--aura-3-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --pill-bg: light-dark(var(--pill-bg-light), var(--pill-bg-dark));
+    --pill-border: light-dark(var(--pill-border-light), var(--pill-border-dark));
+    --pill-hover: light-dark(var(--pill-hover-light), var(--pill-hover-dark));
+    --primary-bg: light-dark(var(--primary-bg-light), var(--primary-bg-dark));
+    --primary-fg: light-dark(var(--primary-fg-light), var(--primary-fg-dark));
+    --emblem-bg: light-dark(var(--emblem-bg-light), var(--emblem-bg-dark));
+    --aura-1: light-dark(var(--aura-1-light), var(--aura-1-dark));
+    --aura-2: light-dark(var(--aura-2-light), var(--aura-2-dark));
+    --aura-3: light-dark(var(--aura-3-light), var(--aura-3-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    'PingFang TC', 'PingFang SC', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+    'Microsoft YaHei', 'Noto Sans TC', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.svg-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* Fullscreen Studio Shell */
+.app {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Subtle Gemini Prism Ambient Background */
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(62% 46% at 24% 22%, var(--aura-1), transparent 72%),
+    radial-gradient(58% 48% at 78% 30%, var(--aura-2), transparent 72%),
+    radial-gradient(52% 44% at 54% 82%, var(--aura-3), transparent 74%);
+  transition: opacity 0.35s ease;
+}
+
+.app.has-image .ambient-glow {
+  opacity: 0.42;
+}
+
+/* Full-bleed Photo Viewport */
+.viewport {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 16px 104px;
+  overflow: hidden;
+}
+
+/* Simplified Large Dashed Upload Frame */
+.upload-frame {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 100%;
+  max-height: 560px;
+  border-radius: 26px;
+  border: 2px dashed color-mix(in srgb, var(--text) 20%, transparent);
+  background: var(--emblem-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, background 0.18s ease;
+}
+
+.upload-frame:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+.upload-frame:active {
+  transform: scale(0.99);
+}
+
+.upload-frame[hidden] {
+  display: none;
+}
+
+.upload-frame-icon {
+  display: inline-flex;
+  opacity: 0.78;
+}
+
+.upload-frame-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.upload-frame-sparkle {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  display: inline-flex;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Loaded Photo Canvas */
+.photo-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.photo-canvas[hidden] {
+  display: none;
+}
+
+/* Hold-to-compare Original Badge */
+.compare-badge {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.compare-badge[hidden] {
+  display: none;
+}
+
+/* Floating Frosted Pill Bottom Bar (藥丸狀 Bottom Bar) */
+.pill-dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px max(20px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.pill-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--pill-shadow);
+  max-width: calc(100vw - 24px);
+}
+
+.pill-btn {
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.12s ease, background 0.16s ease, opacity 0.16s ease;
+}
+
+.pill-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.pill-btn-ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.pill-btn-ghost:hover {
+  background: var(--pill-hover);
+}
+
+.pill-btn-primary {
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  padding: 0 22px;
+}
+
+.pill-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.pill-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+/* Drag-and-drop Overlay */
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 10, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  z-index: 30;
+}
+
+.drop-overlay[hidden] {
+  display: none;
+}
+
+.drop-icon {
+  display: inline-flex;
+  transform: scale(1.8);
+}
+
+/* Minimal Floating Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: max(18px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 50;
+  pointer-events: none;
+  animation: toastIn 0.18s ease;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 400px) {
+  .pill-btn {
+    padding: 0 16px;
+    font-size: 0.84rem;
+  }
+  .pill-btn-primary {
+    padding: 0 18px;
+  }
+}

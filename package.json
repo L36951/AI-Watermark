@@ -1,0 +1,15 @@
+{
+  "name": "gemini-watermark",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "純本機網頁工具：按官方比例為相片加上像素級 Google Gemini 水印",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

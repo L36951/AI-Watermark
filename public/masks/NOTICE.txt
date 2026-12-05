@@ -1,0 +1,2 @@
+Gemini alpha map assets (gemini_48.png, gemini_96.png) are sourced from
+allenk/GeminiWatermarkTool and GargantuaX/gemini-watermark-remover under the MIT License.
